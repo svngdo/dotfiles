@@ -1,0 +1,16 @@
+theme = light:Gruvbox Light, dark:Atom One Dark
+
+font-family = JetBrainsMonoNL Nerd Font Mono
+font-size = 16
+
+shell-integration = fish
+command = /opt/homebrew/bin/fish --login
+
+window-padding-y = 0
+window-padding-x = 0
+
+macos-titlebar-style = tabs
+macos-option-as-alt = true
+
+keybind = alt+left=text:\x1b[1;3D
+keybind = alt+right=text:\x1b[1;3C

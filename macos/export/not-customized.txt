@@ -1,0 +1,32 @@
+
+# --- Finder ---
+
+# --- Dock ---
+com.apple.dock launchanim  # app launch animation
+com.apple.dock wvous-bl-corner  # hot corner bottom-left
+
+# --- Keyboard ---
+NSGlobalDomain KeyRepeat  # key repeat speed (lower = faster)
+NSGlobalDomain InitialKeyRepeat  # delay before repeat
+NSGlobalDomain com.apple.keyboard.fnState  # F-keys as standard function keys
+NSGlobalDomain NSAutomaticQuoteSubstitutionEnabled  # smart quotes
+NSGlobalDomain NSAutomaticDashSubstitutionEnabled  # smart dashes
+
+# --- Trackpad & mouse ---
+
+# --- Appearance & general ---
+NSGlobalDomain AppleInterfaceStyle  # dark mode (Dark = on)
+NSGlobalDomain AppleShowScrollBars  # scroll bars (Always/Automatic/WhenScrolling)
+NSGlobalDomain AppleMeasurementUnits  # measurement units
+NSGlobalDomain AppleMetricUnits  # use metric
+NSGlobalDomain AppleTemperatureUnit  # temperature unit
+NSGlobalDomain NSNavPanelExpandedStateForSaveMode  # expanded save dialogs
+NSGlobalDomain NSDocumentSaveNewDocumentsToCloud  # save to iCloud by default
+NSGlobalDomain NSWindowShouldDragOnGesture  # drag windows with Ctrl+Cmd
+com.apple.universalaccess reduceMotion  # reduce motion
+com.apple.menuextra.clock ShowSeconds  # seconds in menu bar clock
+com.apple.menuextra.clock Show24Hour  # 24-hour clock
+
+# --- Screenshots ---
+com.apple.screencapture location  # save folder
+   # 

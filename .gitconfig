@@ -1,0 +1,12 @@
+[user]
+  name = Sang Do
+  email = svngdo@gmail.com
+[core]
+  editor = nvim
+[init]
+  defaultBranch = main
+[pull]
+  rebase = true
+[sequence]
+  editor = nvim
+
