@@ -10,4 +10,13 @@ require("noice").setup({
         command_palette = true, -- command line and completions together
         long_message_to_split = true, -- open long messages in a split
     },
+    views = {
+        mini = {
+            timeout = 3000, -- stay for 3 seconds
+        },
+    },
 })
+
+local nmap = require("config.utils").nmap
+
+nmap("<leader>n", "<cmd>Noice all<cr>", "All messages")

@@ -1,4 +1,4 @@
--- Buffer line
+-- Bufferline
 vim.pack.add({
     "https://github.com/akinsho/bufferline.nvim",
 })
@@ -29,13 +29,15 @@ require("bufferline").setup({
     },
 })
 
+local nmap = require("config.utils").nmap
+
 -- Navigate buffers
-vim.keymap.set("n", "<S-h>", "<cmd>BufferLineCyclePrev<cr>", { desc = "Previous buffer" })
-vim.keymap.set("n", "<S-l>", "<cmd>BufferLineCycleNext<cr>", { desc = "Next buffer" })
+nmap("<S-h>", "<cmd>BufferLineCyclePrev<cr>", "Previous buffer")
+nmap("<S-l>", "<cmd>BufferLineCycleNext<cr>", "Next buffer")
 
 -- Move buffers
-vim.keymap.set("n", "<leader>bh", "<cmd>BufferLineMovePrev<cr>", { desc = "Move buffer left" })
-vim.keymap.set("n", "<leader>bl", "<cmd>BufferLineMoveNext<cr>", { desc = "Move buffer right" })
+nmap("<leader>bh", "<cmd>BufferLineMovePrev<cr>", "Move buffer left")
+nmap("<leader>bl", "<cmd>BufferLineMoveNext<cr>", "Move buffer right")
 
 -- Pin buffer
-vim.keymap.set("n", "<leader>bp", "<cmd>BufferLineTogglePin<cr>", { desc = "Pin buffer" })
+nmap("<leader>bp", "<cmd>BufferLineTogglePin<cr>", "Toggle buffer pin")

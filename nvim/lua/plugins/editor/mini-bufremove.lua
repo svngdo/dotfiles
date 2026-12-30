@@ -5,6 +5,14 @@ vim.pack.add({
 
 require("mini.bufremove").setup()
 
-vim.keymap.set("n", "<leader>x", function()
+local nmap = require("config.utils").nmap
+nmap("<leader>x", function()
     MiniBufremove.delete()
-end, { desc = "Delete buffer" })
+end, "Delete buffer")
+nmap("<leader>X", function()
+    for _, bufnr in ipairs(vim.api.nvim_list_bufs()) do
+        if vim.bo[bufnr].buflisted then
+            MiniBufremove.delete(bufnr)
+        end
+    end
+end, "Delete all buffers")

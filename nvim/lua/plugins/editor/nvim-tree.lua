@@ -20,7 +20,6 @@ require("nvim-tree").setup({
     },
 
     view = {
-        width = 35,
         preserve_window_proportions = true,
     },
 
@@ -56,9 +55,12 @@ require("nvim-tree").setup({
         -- Keep the default keymaps, then override d and D
         api.map.on_attach.default(bufnr)
 
-        vim.keymap.set("n", "d", api.fs.trash, { buffer = bufnr, desc = "Trash" })
-        vim.keymap.set("n", "D", api.fs.remove, { buffer = bufnr, desc = "Delete permanently" })
+        local nmap = require("config.utils").nmap
+        nmap("d", api.fs.trash, "Trash", { buffer = bufnr })
+        nmap("D", api.fs.remove, "Delete permanently", { buffer = bufnr })
     end,
 })
 
-vim.keymap.set("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "Toggle file tree" })
+local nmap = require("config.utils").nmap
+
+nmap("<leader>e", "<cmd>NvimTreeToggle<cr>", "Toggle file tree")
