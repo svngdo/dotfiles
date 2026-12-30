@@ -15,12 +15,10 @@ require("plugins.ui.noice")
 require("plugins.ui.lualine")
 require("plugins.ui.bufferline")
 require("plugins.ui.indent-blankline")
-require("plugins.ui.render-markdown")
 require("plugins.ui.colorizer")
 
 require("plugins.editor.fzf-lua")
 require("plugins.editor.nvim-tree")
-require("plugins.editor.tmux-navigator")
 require("plugins.editor.mini-bufremove")
 require("plugins.editor.mini-move")
 
