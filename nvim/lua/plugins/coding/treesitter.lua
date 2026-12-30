@@ -3,33 +3,23 @@ vim.pack.add({
     "https://github.com/nvim-treesitter/nvim-treesitter",
 })
 
+local augroup = require("config.utils").augroup
 local parsers = {
     "bash",
     "css",
-    "diff",
-    "fish",
-    "go",
-    "gomod",
-    "gosum",
-    "gowork",
-    "graphql",
+    "dockerfile",
+    "gitcommit",
+    "gitignore",
     "html",
     "javascript",
-    "jsdoc",
     "json",
-    "json5",
-    "lua",
     "luadoc",
-    "luap",
-    "markdown",
-    "markdown_inline",
     "python",
-    "query",
+    "regex",
+    "sql",
     "toml",
     "tsx",
     "typescript",
-    "vim",
-    "vimdoc",
     "yaml",
 }
 
@@ -37,7 +27,7 @@ local parsers = {
 require("nvim-treesitter").install(parsers)
 
 vim.api.nvim_create_autocmd("FileType", {
-    group = vim.api.nvim_create_augroup("UserTreesitter", {}),
+    group = augroup("treesitter"),
     callback = function(ev)
         local lang = vim.treesitter.language.get_lang(ev.match)
 

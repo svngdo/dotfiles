@@ -15,16 +15,11 @@ vim.pack.add({
     "https://github.com/folke/lazydev.nvim",
 })
 
--- Mason
+require("lazydev").setup()
 require("mason").setup()
-
--- Mason LSP config
-require("mason-lspconfig").setup()
-
--- Mason Tool Installer
+require("mason-lspconfig").setup() -- enables installed serveres automatically
 require("mason-tool-installer").setup({
     ensure_installed = {
-        -- LSP
         "html",
         "cssls",
         "ts_ls",
@@ -36,64 +31,58 @@ require("mason-tool-installer").setup({
         "yamlls",
         "dockerls",
         "bashls",
-
-        -- Formatters / Linters
+        "sqls",
         "stylua",
-        "biome",
     },
 })
 
 -- LSP
-local lsp_attach = vim.api.nvim_create_augroup("UserLspAttach", {
-    clear = true,
-})
+vim.lsp.enable("biome")
+
+local augroup = require("config.utils").augroup
+local attach_group = augroup("lsp_attach")
+local highlight_group = augroup("lsp_highlight")
 
 vim.api.nvim_create_autocmd("LspAttach", {
-    group = lsp_attach,
-
+    group = attach_group,
     callback = function(ev)
         local buf = ev.buf
 
-        local function map(lhs, rhs, desc, mode, opts)
-            mode = mode or "n"
-
-            opts = vim.tbl_extend("force", {
-                buffer = buf,
-                silent = true,
-                desc = desc,
-            }, opts or {})
-
-            vim.keymap.set(mode, lhs, rhs, opts)
-        end
-
-        map("<leader>ca", vim.lsp.buf.code_action, "Code action", { "n", "x" })
-        map("<leader>rn", vim.lsp.buf.rename, "Rename")
-
-        -- Disable Ruff hover and code actions to avoid duplicate LSP actions.
-        local client = vim.lsp.get_clients({ id = ev.data.client_id })[1]
-
-        if client and client.name == "ruff" then
-            client.server_capabilities.hoverProvider = false
-            client.server_capabilities.codeActionProvider = false
-        end
-
-        if not client or not client:supports_method("textDocument/documentHighlight") then
+        local client = vim.lsp.get_client_by_id(ev.data.client_id)
+        if not client then
             return
         end
+        -- ty handles hover, so turn off Ruff's
+        if client and client.name == "ruff" then
+            client.server_capabilities.hoverProvider = false
+        end
 
-        local highlight_group = vim.api.nvim_create_augroup("UserLspHighlight", { clear = false })
+        local fzf = require("fzf-lua")
+        local nmap = require("config.utils").nmap
+        local opts = { buffer = buf }
 
-        vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
-            buffer = buf,
-            group = highlight_group,
-            callback = vim.lsp.buf.document_highlight,
-        })
+        nmap("gd", fzf.lsp_definitions, "Go to definition", opts)
+        nmap("gD", fzf.lsp_declarations, "Go to declaration", opts)
+        nmap("grr", fzf.lsp_references, "Find references", opts)
+        nmap("gri", fzf.lsp_implementations, "Go to implementation", opts)
+        nmap("grt", fzf.lsp_typedefs, "Go to type definition", opts)
+        nmap("gO", fzf.lsp_document_symbols, "Document symbols", opts)
 
-        vim.api.nvim_create_autocmd("CursorMoved", {
-            buffer = buf,
-            group = highlight_group,
-            callback = vim.lsp.buf.clear_references,
-        })
+        if client:supports_method("textDocument/documentHighlight") then
+            -- Clear buffer's old rules before adding new ones
+            vim.api.nvim_clear_autocmds({ group = highlight_group, buffer = buf })
+
+            vim.api.nvim_create_autocmd({ "CursorHold", "CursorHoldI" }, {
+                group = highlight_group,
+                buffer = buf,
+                callback = vim.lsp.buf.document_highlight,
+            })
+            vim.api.nvim_create_autocmd("CursorMoved", {
+                group = highlight_group,
+                buffer = buf,
+                callback = vim.lsp.buf.clear_references,
+            })
+        end
     end,
 })
 
@@ -109,6 +98,3 @@ vim.diagnostic.config({
         },
     },
 })
-
--- Lazy Dev
-require("lazydev").setup()

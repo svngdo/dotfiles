@@ -3,14 +3,15 @@ vim.pack.add({
     "https://github.com/stevearc/conform.nvim",
 })
 
--- Biome formatter, lint fixes and import sorting
 local biome = { "biome-check" }
-local biome_markers = { "biome.json", "biome.jsonc" }
+local ruff = { "ruff_fix", "ruff_organize_imports", "ruff_format" }
+local shfmt = { "shfmt" }
+local stylua = { "stylua" }
 
 require("conform").setup({
     -- Formatters for each file type
     formatters_by_ft = {
-        lua = { "stylua" },
+        lua = stylua,
         html = biome,
         css = biome,
         javascript = biome,
@@ -19,19 +20,14 @@ require("conform").setup({
         typescriptreact = biome,
         json = biome,
         jsonc = biome,
-        python = { "ruff_fix", "ruff_format" },
+        python = ruff,
+        sh = shfmt,
+        bash = shfmt,
     },
 
     formatters = {
-        ["biome-check"] = {
-            append_args = function(_, ctx)
-                -- Use the project's Biome ocnfig if it has one
-                if vim.fs.root(ctx.dirname, biome_markers) then
-                    return {}
-                end
-                -- Otherwise use the global config
-                return { "--config-path", vim.fn.expand("~/.config/biome") }
-            end,
+        shfmt = {
+            prepend_args = { "--apply-ignore" },
         },
     },
 
@@ -45,6 +41,7 @@ require("conform").setup({
     },
 })
 
-vim.keymap.set("n", "<leader>fm", function()
+local nmap = require("config.utils").nmap
+nmap("<leader>f", function()
     require("conform").format({ async = true })
-end, { desc = "Format file" })
+end, "Format file")

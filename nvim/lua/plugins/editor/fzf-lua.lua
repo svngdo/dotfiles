@@ -51,26 +51,9 @@ fzf.setup({
     } --[[@as any]],
 })
 
-vim.keymap.set("n", "<leader>p", fzf.files, { desc = "Find files" })
-vim.keymap.set("n", "<leader>/", fzf.live_grep, { desc = "Live grep" })
-vim.keymap.set("n", "<leader>,", fzf.buffers, { desc = "Buffers" })
-vim.keymap.set("n", "<leader>d", fzf.diagnostics_document, { desc = "Buffer diagnostics" })
-vim.keymap.set("n", "<leader>D", fzf.diagnostics_workspace, { desc = "Workspace diagnostics" })
-
--- LSP pickers
-vim.api.nvim_create_autocmd("LspAttach", {
-    group = vim.api.nvim_create_augroup("UserFzfLsp", {}),
-    callback = function(ev)
-        local function map(lhs, rhs, desc, opts)
-            opts = vim.tbl_extend("force", { buffer = ev.buf, desc = desc }, opts or {})
-            vim.keymap.set("n", lhs, rhs, opts)
-        end
-
-        map("gd", fzf.lsp_definitions, "Go to definition")
-        map("gD", fzf.lsp_declarations, "Go to declaration")
-        map("gy", fzf.lsp_typedefs, "Go to type definition")
-        map("gr", fzf.lsp_references, "Find references", { nowait = true })
-        map("gi", fzf.lsp_implementations, "Go to implementation")
-        map("gO", fzf.lsp_document_symbols, "Document symbols")
-    end,
-})
+local nmap = require("config.utils").nmap
+nmap("<leader>p", fzf.files, "Find files")
+nmap("<leader>/", fzf.live_grep, "Live grep")
+nmap("<leader>,", fzf.buffers, "Buffers")
+nmap("<leader>d", fzf.diagnostics_document, "Buffer diagnostics")
+nmap("<leader>D", fzf.diagnostics_workspace, "Workspace diagnostics")
