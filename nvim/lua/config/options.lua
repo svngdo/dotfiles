@@ -1,65 +1,54 @@
 local o = vim.o
+local opt = vim.opt
 
 -- UI
 o.termguicolors = true -- enable 24-bit RGB colors
 o.number = true
-o.relativenumber = true
-o.signcolumn = "yes"
+o.numberwidth = 1 -- minimum width of the number column (default 4)
+o.signcolumn = "yes" -- always show, so text doesn't shift
 o.cursorline = true
--- o.colorcolumn = "80,100,120"
 o.winborder = "rounded"
--- o.list = true -- show invisible characters
--- o.listchars = {
---     tab = "»·", -- tabs
---     lead = "·", -- leading spaces
---     trail = "·", -- trailing spaces
---     -- eol = "↴", -- end-of-line marker
---     nbsp = "␣", -- non-breaking spaces
--- }
+
+-- Invisible characters
+o.list = true
+opt.listchars = {
+    tab = "» ", -- tabs
+    lead = "·", -- leading spaces
+    trail = "·", -- trailing spaces
+}
+
+-- Scrolling and wrapping
+o.wrap = false
+o.scrolloff = 8
+o.sidescrolloff = 8
 
 -- Indent
-o.tabstop = 2 -- a Tab looks like 2 spaces
-o.shiftwidth = 2 -- indents by 2 spaces
-o.expandtab = true -- pressing Tab inserts spaces, not \t
-o.smartindent = true -- Neovim automatically adds indentation for code
-
--- Editing
-o.clipboard = "unnamedplus"
-o.backspace = { "indent", "eol", "start" }
-
--- Text
-o.wrap = false
-o.scrolloff = 10
-o.sidescrolloff = 10
+o.expandtab = true -- pressing Tab inserts spaces
+o.tabstop = 2 -- a tab looks like 2 spaces
+o.shiftwidth = 2 -- indent by 2 spaces
+o.smartindent = true
 
 -- Search
 o.ignorecase = true
-o.smartcase = true
+o.smartcase = true -- case-sensitive if the search has capitals
+
+-- Input
+o.mouse = "a" -- enable the mouse in all modes
+o.mousescroll = "ver:1,hor:1" -- scroll 1 line or column per tick
+o.clipboard = "unnamedplus" -- use the system clipboard
 
 -- Timing
-o.updatetime = 250 -- how long Neovim waits before doing background updates
-o.timeoutlen = 300 -- how long Neovim waits for the next key in a key sequence
+o.updatetime = 250 -- delay before CursorHold and swap writes
+o.timeoutlen = 500 -- wait for the next key in a mapping
 
 -- Files
-o.swapfile = false
+o.autoread = true -- reload files changed outside Neovim
+o.undofile = true -- keep undo history between sessions
+o.swapfile = false -- no crash recovery
 o.backup = false
-o.autoread = true
 
--- Undo
--- local undodir = vim.fn.stdpath("state") .. "/undo"
--- if vim.fn.isdirectory(undodir) == 0 then
---     vim.fn.mkdir(undodir, "p") -- create the directory if missing
--- end
--- o.undodir = undodir -- location for undo history files
-o.undofile = true -- save undo history
-
--- Views
--- local viewdir = vim.fn.stdpath("state") .. "/view"
--- if vim.fn.isdirectory(viewdir) == 0 then
---     vim.fn.mkdir(viewdir, "p")
--- end
--- o.viewdir = viewdir
-o.viewoptions = {
+-- Saved views (used by mkview and loadview)
+opt.viewoptions = {
     "cursor", -- cursor position
-    "folds", -- manual folds, fold states and local fold options
+    "folds", -- manual folds and fold states
 }
