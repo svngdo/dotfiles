@@ -1,6 +1,8 @@
 set -gx PATH /opt/homebrew/bin $PATH
 set -gx PATH $HOME/.bun/bin:$PATH
 
+set -g fish_greeting
+
 alias l "lsd --all --long --human-readable --group-dirs first --gitsort --git --blocks permission,size,date,git,name --date relative --size short --permission octal"
 alias lt "lsd --long --human-readable --group-dirs first --gitsort --git --blocks permission,size,date,git,name --date relative --size short --permission octal --tree --depth 2"
 alias vim "nvim"
