@@ -1,16 +1,36 @@
-theme = light:Gruvbox Light, dark:Atom One Dark
+# Appearance
+theme = light:Catppuccin Latte,dark:Catppuccin Mocha
 
+# Font
 font-family = JetBrainsMonoNL Nerd Font Mono
-font-size = 16
+font-size = 18
+font-thicken = true
+font-thicken-strength = 50
+font-feature = -calt,-liga,-dlig
 
-shell-integration = fish
-command = /opt/homebrew/bin/fish --login
-
-window-padding-y = 0
+# Padding
 window-padding-x = 0
+window-padding-y = 0
+window-padding-balance = true
+window-padding-color = extend
 
-macos-titlebar-style = tabs
+# Cursor, shell and mouse
+cursor-style = block
+cursor-style-blink = false
+shell-integration-features = no-cursor, no-title
+mouse-hide-while-typing = true
+mouse-scroll-multiplier = precision:1,discrete:1
+
+# Clipboard
+clipboard-trim-trailing-spaces = true
+clipboard-paste-protection = true
+
+# MacOS window and behavior
 macos-option-as-alt = true
 
-keybind = alt+left=text:\x1b[1;3D
-keybind = alt+right=text:\x1b[1;3C
+# Window restore and undo
+window-save-state = always
+
+# Splits
+drag-handle = never
+unfocused-split-opacity = 1
