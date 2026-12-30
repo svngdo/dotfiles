@@ -1,12 +1,29 @@
 [user]
   name = Sang Do
-  email = svngdo@gmail.com
+  email = 127226193+svngdo@users.noreply.github.com
+  signingkey = ~/.ssh/id_ed25519.pub
+
 [core]
   editor = nvim
+
+[gpg]
+  format = ssh
+
+[gpg "ssh"]
+	allowedSignersFile = ~/.ssh/allowed_signers
+
+
+[commit]
+  gpgsign = true
+
 [init]
   defaultBranch = main
+
+[push]
+  autoSetupRemote = true
+
 [pull]
   rebase = true
+
 [sequence]
   editor = nvim
-
