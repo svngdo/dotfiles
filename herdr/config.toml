@@ -1,0 +1,16 @@
+onboarding = false
+
+[theme]
+name = "catppuccin-latte"
+auto_switch = false
+
+[ui.sound]
+enabled = true
+
+[ui.toast]
+delivery = "off"
+
+[ui]
+status_indicators = "symbols"
+pane_gaps = false
+
