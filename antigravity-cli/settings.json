@@ -1,0 +1,35 @@
+{
+  "colorScheme": "light",
+  "enableTerminalSandbox": true,
+  "model": "Gemini Neon (Medium)",
+  "permissions": {
+    "allow": ["command(bin/*)"],
+    "ask": ["command(git push *)"],
+    "deny": [
+      "read_file(**/.env)",
+      "read_file(**/.env.*)",
+      "read_file(**/*.pem)",
+      "read_file(**/*.key)",
+      "read_file(~/.ssh/**)",
+      "edit_file(**/.env)",
+      "edit_file(**/.env.*)",
+      "write_file(**/.env)",
+      "write_file(**/.env.*)",
+      "command(curl *)",
+      "command(wget *)",
+      "command(nc *)",
+      "command(ssh *)",
+      "command(scp *)",
+      "command(rsync *)"
+    ]
+  },
+  "showFeedbackSurvey": false,
+  "showTips": false,
+  "statusLine": {
+    "type": "command",
+    "command": "~/.gemini/antigravity-cli/statusline.sh",
+    "enabled": true
+  },
+  "trustedWorkspaces": [],
+  "verbosity": "low"
+}
