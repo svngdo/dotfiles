@@ -1,0 +1,44 @@
+# Brewfile
+# Install:      brew bundle --file=~/dotfiles/brew/Brewfile
+# Find missing: brew bundle check -v --file=~/dotfiles/brew/Brewfile
+# Find extra:   brew bundle cleanup --file=~/dotfiles/brew/Brewfile
+
+# Terminal
+cask "ghostty"                          # terminal
+cask "font-jetbrains-mono-nerd-font"    # font
+brew "fish"                             # shell
+brew "starship"                         # prompt
+brew "zoxide"                           # smarter cd
+brew "lsd"                              # ls with icons
+brew "tree"                             # directory tree
+brew "fd"                               # find
+brew "ripgrep"                          # grep
+brew "fzf"                              # fuzzy finder
+brew "bat"                              # cat with highlighting
+brew "jq"                               # JSON processor
+
+# Development
+brew "git"                              # version control
+brew "gh"                               # GitHub CLI
+brew "neovim"                           # editor
+brew "tree-sitter-cli"                  # nvim parser builder
+cask "vscodium"                         # editor
+brew "fnm"                              # Node
+brew "oven-sh/bun/bun", trusted: true   # JS runtime and package manager
+brew "biome"                            # JS/TS lint and format
+brew "uv"                               # Python
+cask "dbeaver-community"                # SQL client
+
+# Apps
+cask "firefox"                          # main browser
+cask "google-chrome"                    # secondary browser
+cask "telegram"                         # chat
+cask "zalo"                             # chat
+cask "obsidian"                         # notes
+cask "anki"                             # flashcards
+cask "google-drive"                     # cloud storage
+cask "protonvpn"                        # VPN
+cask "obs"                              # screen recording
+cask "stats"                            # menu bar monitor
+cask "finetune"                         # per-app volume
+cask "logi-options+"                    # Logitech settings

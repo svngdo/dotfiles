@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# homebrew.sh - install Homebrew and everything in the Brewfile
+# brew.sh - install Homebrew and everything in the Brewfile
 set -e
 source "$(dirname "$0")/lib.sh"
 
@@ -10,4 +10,4 @@ fi
 load_brew
 
 echo "==> Installing apps and tools from Brewfile..."
-brew bundle --file="$DOTFILES/Brewfile"
+brew bundle --file="$DOTFILES/brew/Brewfile"

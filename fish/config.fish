@@ -12,32 +12,12 @@ alias grep "rg"
 # Status / history
 alias gs "git status"
 alias gl "git log --oneline --graph --decorate --all"
-
-# Branch
-alias gb "git branch"
-alias gba "git branch --all"
-alias gbd "git branch --delete"
-
-# Fetch / pull / push
-alias gf "git fetch"
-alias gfp "git fetch --prune"
+alias gb "git branch --all"
+alias gf "git fetch --prune"
 alias gp "git pull"
 alias gP "git push"
-
-# Checkout / switch
 alias gco "git checkout"
 alias gsw "git switch"
-
-# Worktree
-alias gw "git worktree"
-alias gwl "git worktree list"
-alias gwa "git worktree add"
-alias gwm "git worktree move"
-alias gwr "git worktree remove"
-alias gwp "git worktree prune"
-
-alias gg "git --git-dir=.bare"
-alias ggw "git --git-dir=.bare worktree"
 
 alias lg "lazygit"
 
@@ -54,6 +34,5 @@ function vd
 end
 
 fnm env --use-on-cd --shell fish | source
-
 starship init fish | source
 zoxide init fish | source
