@@ -1,0 +1,7 @@
+astral-sh.ty
+biomejs.biome
+bradlc.vscode-tailwindcss
+charliermarsh.ruff
+mhutchie.git-graph
+mkhl.shfmt
+timonwong.shellcheck
